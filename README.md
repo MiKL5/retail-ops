@@ -9,7 +9,7 @@ Vous intervenez en tant qu'administrateur de bases de données pour **RetailOps*
 L'objectif est de déployer, sécuriser, exploiter et superviser une base de données PostgreSQL locale et reproductible.
 ---
 ## Les prérequis
-Windows + WSL ou MacOS + Docker Desktop + docker compose.
+Windows + WSL ou macOS + Docker Desktop + docker compose.
 ## Les vérifications
 ```ps
 # CHANGER les 3 mots de passe (".env" n'est pas versionné)
@@ -20,9 +20,6 @@ scripts/step1_architecture.sh
 
 # Chargement du CSV, contrôles, requêtes métier
 scripts/step2_data.sh
-
-# Rôles et tests des droits
-scripts/persistence_test.sh
 
 # Rôles, droits autorisés/refusés, TLS verify-full
 scripts/step3_security.sh
@@ -69,7 +66,7 @@ retailops-postgres/
 └── docs/                       # rgpd.md, supervision.md
 ```
 ## Sécurité, Rôles et Conformité RGPD
-* **Le Chiffrement :** La connexions réseau est chiffrées.
+* **Le Chiffrement :** La connexions réseau est chiffrés.
 * **Le moindre privilège :**
   * `analyst_login` (rôle groupe `retail_ro`) : accès en lecture seule (`SELECT`).
   * `app_login` (rôle groupe `retail_rw`) : droit d'écriture métier (`SELECT`, `INSERT`, `UPDATE`), sans droit de suppression (`DELETE`).
@@ -85,17 +82,17 @@ retailops-postgres/
 * **Indexation :** Optimisation d'une requête critique de recherche des commandes récentes par client (`idx_orders_customer_recent`). Les gains de temps et de tampons disque sont mesurés et comparés dans `evidence/perf_index_orders_customer_recent/`.
 * **Alerting DBA :** Surveillance active des transactions prolongées, de la saturation des connexions (> 80%), des lignes mortes et des erreurs d'archivage WAL.
 ## Limites connues
-* En mode local, le port lié à `127.0.0.1`, un seul nœud, il n'y a pas de réplication ni de haute disponibilité.
-* Certificat autosigné et certificat générés localement, la clé du certificat autosigné est supprimée après signature. En production, il faut CA d'entreprise, rotation.
+* En mode local, le port est lié à `127.0.0.1`, il n'y a qu'un nœud, pas de réplication ni de haute disponibilité.
+* Certificat autosigné et certificat généré localement, la clé du certificat autosigné est supprimée après signature. En production, il faut une CA d'entreprise, et une rotation des certificats.
 * Archives WAL sur un volume du même hôte. Ça ne protège pas d'une perte de machine (copie hors site à prévoir).
-* Secrets, dans `.env`, est le gestionnaire de secrets en production.
+* Les secrets sont dans `.env`, et le gestionnaire de secrets en production.
 * Le PITR complet sur seconde instance est décrit dans le rapport mais est non automatisé.
 * L'évaluation d'`evaluation/verifier.sh` du kit n'était pas fourni, le script `scripts/self_check.sh` en est un équivalent maison.
 ---
 
 ## [**Le rapport est ci-joint**](./rapport/Rapport-RetailOps.pdf)
 ____
-> #### Projet de groupe - Master IA/Data
+> #### Projet de groupe — Master IA/Data
 > Esperence DAYE  
 > Mathieu RAMAANTSALAMA  
 > Hugo SUSCOSSE  
