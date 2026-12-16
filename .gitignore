@@ -8,3 +8,5 @@ backups/*.dump
 evidence/**/*.raw.log
 sql/passwd.txt
 dataset.zip
+secrets/pg_superuser_password
+secrets/pg_superuser_password.txt
